@@ -35,3 +35,5 @@ yarn-error.log*
 
 # IDEs and editors
 .idea/
+
+cybermp-server/

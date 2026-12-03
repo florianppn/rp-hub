@@ -1,8 +1,8 @@
 services:
-  app:
-    container_name: api-rp
+  rp-hub:
+    container_name: rp-hub-api
     build:
-      context: ./backend
+      context: ./rphub-api
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
@@ -13,6 +13,8 @@ services:
       - SPRING_JPA_HIBERNATE_DDL_AUTO=validate
       - SPRING_FLYWAY_ENABLED=true
       - APP_JWT_SECRET=${JWT_SECRET}
+      - DISCORD_CLIENT_ID=${DISCORD_ID}
+      - DISCORD_CLIENT_SECRET=${DISCORD_SECRET}
     depends_on:
       postgres-db:
         condition: service_healthy
@@ -33,6 +35,19 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  cyber-mp:
+    container_name: cyber-mp
+    image: ghcr.io/cyber-mp/server:latest
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./cybermp-server/server.toml:/cybermp/server.toml
+      - ./cybermp-server/resources:/cybermp/resources
+      - ./cybermp-server/crashdumps:/cybermp/crashdumps
+    ports:
+      - "2077:2077/tcp"
+      - "2077:2077/udp"
 
 volumes:
   pgdata:
