@@ -61,13 +61,18 @@ public class Character extends BaseEntity {
 
     protected Character() {} // pour Hybernate
 
-    public Character(User user, String firstName, String lastName, LocalDate dateOfBirth, Gender gender, Integer height) {
+    public Character(
+            User user, String firstName, String lastName,
+            LocalDate dateOfBirth, Gender gender, Integer height,
+            Integer slotPosition
+    ) {
         this.user = user;
         this.firstName = firstName;
         this.lastName = lastName;
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.height = height;
+        this.slotPosition = slotPosition;
     }
 
     public Boolean getHasStaffTools() {

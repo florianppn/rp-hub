@@ -18,9 +18,8 @@ public abstract class BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected Long id;
 
-    @Column(name="public_id", insertable = false, updatable = false)
-    @Generated(event = EventType.INSERT)
-    protected UUID publicId;
+    @Column(name="public_id", updatable = false, nullable=false, unique=true)
+    protected UUID publicId = UUID.randomUUID();
 
     @Column(name="created_at", insertable = false, updatable = false)
     @Generated(event = EventType.INSERT)

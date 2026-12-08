@@ -29,7 +29,8 @@ public class CharacterMapper {
                 request.lastName(),
                 request.dateOfBirth(),
                 request.gender(),
-                request.height()
+                request.height(),
+                request.slotPosition()
         );
     }
 

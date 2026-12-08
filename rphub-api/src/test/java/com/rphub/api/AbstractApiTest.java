@@ -3,8 +3,6 @@ package com.rphub.api;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 import com.rphub.api.entity.User;
-import com.rphub.api.enums.Role;
-import com.rphub.api.repository.UserRepository;
 import com.rphub.api.service.TokenService;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
@@ -26,14 +24,10 @@ public abstract class AbstractApiTest {
 
     @LocalServerPort
     int port;
-
     @Autowired
     TokenService tokenService;
     @Autowired
-    UserRepository userRepository;
-    @Autowired
     JdbcTemplate jdbc;
-
     protected RequestSpecification anonymous;
 
     @BeforeEach
@@ -43,12 +37,6 @@ public abstract class AbstractApiTest {
                 .setPort(port)
                 .setContentType(ContentType.JSON)
                 .build();
-    }
-
-    protected User createUser(Role role) {
-        User user = userRepository.save(new User("749390238729386747382392"));;
-        user.setRole(role);
-        return userRepository.save(user);
     }
 
     protected RequestSpecification as(User user) {

@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/player-characters")
+@RequestMapping("/api/v1/characters")
 public class CharacterController {
 
     private final CharacterService characterService;

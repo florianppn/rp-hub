@@ -6,8 +6,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import org.hibernate.annotations.Generated;
-import org.hibernate.generator.EventType;
 import java.time.Instant;
 
 @Entity
@@ -18,17 +16,21 @@ public class User extends BaseEntity {
     private String discordId;
 
     @Enumerated(EnumType.STRING)
-    @Column(insertable=false, nullable=false)
-    @Generated(event = EventType.INSERT)
+    @Column(nullable=false)
     private Role role;
 
-    @Column(name="deleted_at")
+    @Column(name="deleted_at", insertable=false)
     private Instant deletedAt;
 
     protected User() {} // pour Hybernate
 
-    public User(String discordId) {
+    public User(String discordId, Role role) {
         this.discordId = discordId;
+        this.role = role;
+    }
+
+    public User(String discordId) {
+        this(discordId, Role.PLAYER);
     }
 
     public String getDiscordId() {

@@ -10,5 +10,6 @@ public record CreateCharacterRequest(
         @NotBlank @Size(min=2, max=20) String lastName,
         @NotNull @Past LocalDate dateOfBirth,
         @NotNull Gender gender,
-        @NotNull @Min(140) @Max(220) Integer height
+        @NotNull @Min(140) @Max(220) Integer height,
+        @NotNull @Positive Integer slotPosition
 ) {}

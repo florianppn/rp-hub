@@ -56,12 +56,21 @@ public class UserController {
         return userService.createUser(request);
     }
 
-    @DeleteMapping("/{publicId}/deactivate")
+    @PatchMapping("/{publicId}/deactivate")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void deactivateUser(
         @PathVariable UUID publicId
     ) {
         userService.deactivateUser(publicId);
+    }
+
+    @PatchMapping("/me/deactivate")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deactivateMyUser(
+        @AuthenticationPrincipal Jwt jwt
+    ) {
+        userService.deactivateUser(UUID.fromString(jwt.getSubject()));
     }
 
     @DeleteMapping("/{publicId}/delete")

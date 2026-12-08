@@ -1,9 +1,9 @@
 CREATE TABLE users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
-    public_id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+    public_id UUID NOT NULL UNIQUE,
     discord_id VARCHAR(255) NOT NULL UNIQUE,
-    role VARCHAR(25) NOT NULL DEFAULT 'PLAYER' CHECK (role IN ('PLAYER', 'MODERATOR', 'ADMIN', 'BOT')),
+    role VARCHAR(25) NOT NULL CHECK (role IN ('PLAYER', 'MODERATOR', 'ADMIN', 'BOT')),
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -15,7 +15,7 @@ CREATE TABLE characters (
 
     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 
-    public_id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+    public_id UUID NOT NULL UNIQUE,
     first_name VARCHAR(20) NOT NULL CHECK (char_length(first_name) >= 2 AND char_length(first_name) <= 20),
     last_name VARCHAR(20) NOT NULL CHECK (char_length(first_name) >= 2 AND char_length(first_name) <= 20),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE - INTERVAL '18 years' AND date_of_birth >= CURRENT_DATE - INTERVAL '100 years'),
@@ -40,7 +40,7 @@ CREATE TABLE accounts (
 
     character_id BIGINT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
 
-    public_id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+    public_id UUID NOT NULL UNIQUE,
     account_number VARCHAR(16) NOT NULL UNIQUE CHECK (account_number ~ '^[A-Z]{2}-[0-9]{6}-[0-9]{6}$'),
     account_balance NUMERIC(15, 2) NOT NULL DEFAULT 0.00 CHECK (account_balance >= 0.00),
     status  VARCHAR(15) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'FROZEN', 'CLOSED')),
@@ -58,7 +58,7 @@ CREATE TABLE transactions (
     source_account_id BIGINT REFERENCES accounts(id) ON DELETE CASCADE,
     target_account_id BIGINT REFERENCES accounts(id) ON DELETE CASCADE,
 
-    public_id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+    public_id UUID NOT NULL UNIQUE,
     type_transaction VARCHAR(15) NOT NULL CHECK (type_transaction IN ('PAYMENT', 'WITHDRAWAL', 'DEPOSIT')),
     category_transaction VARCHAR(15) NOT NULL CHECK (category_transaction IN ('SALARY', 'HOUSING', 'HEALTH', 'GROCERIES', 'VEHICLE', 'LEGAL', 'BUSINESS', 'TAX')),
     comment VARCHAR(255) NOT NULL DEFAULT 'No comment.',
